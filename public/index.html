@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎲 야트! - 영식이 아저씨와 대결</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header>
+      <h1>🎲 야트! (Yacht)</h1>
+      <p class="subtitle">영식이 아저씨와의 주사위 대결</p>
+    </header>
+
+    <!-- Game Start Screen -->
+    <div id="start-screen" class="screen active">
+      <div class="npc-intro">
+        <div class="uncle-avatar">👴</div>
+        <div class="speech-bubble" id="intro-speech">
+          야~ 왔어? 아저씨가 오늘 야트 좀 가르쳐 줄게! 각오해라~
+        </div>
+      </div>
+      <div class="rules-summary">
+        <h3>📋 게임 규칙</h3>
+        <ul>
+          <li>5개의 주사위, 턴당 최대 3번 굴리기</li>
+          <li>원하는 주사위를 고정하고 나머지 재굴림 가능</li>
+          <li>12개 카테고리에 점수 기록 (각 1회)</li>
+          <li>모든 카테고리 채우면 게임 종료, 합계 높은 사람 승리!</li>
+        </ul>
+      </div>
+      <button id="start-btn" class="btn btn-primary btn-large">게임 시작! 🎲</button>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+      <!-- Score Board -->
+      <div id="scoreboard">
+        <div class="score-header">
+          <div class="score-player">
+            <span class="player-icon">🧑</span>
+            <span>나</span>
+            <span class="total-score" id="player-total">0</span>
+          </div>
+          <div class="round-info">
+            <span id="round-display">1 / 12 라운드</span>
+            <span id="turn-display" class="turn-badge">내 턴</span>
+          </div>
+          <div class="score-player">
+            <span class="player-icon">👴</span>
+            <span>영식이 아저씨</span>
+            <span class="total-score" id="npc-total">0</span>
+          </div>
+        </div>
+
+        <div class="score-table-wrapper">
+          <table id="score-table">
+            <thead>
+              <tr>
+                <th>카테고리</th>
+                <th>설명</th>
+                <th>나</th>
+                <th>아저씨</th>
+              </tr>
+            </thead>
+            <tbody id="score-tbody">
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- NPC Area -->
+      <div id="npc-area">
+        <div class="uncle-avatar-small">👴</div>
+        <div class="speech-bubble" id="npc-speech">
+          자~ 시작해볼까~
+        </div>
+      </div>
+
+      <!-- Dice Area -->
+      <div id="dice-area">
+        <div id="dice-container">
+          <div class="die" id="die-0" data-index="0">⚀</div>
+          <div class="die" id="die-1" data-index="1">⚀</div>
+          <div class="die" id="die-2" data-index="2">⚀</div>
+          <div class="die" id="die-3" data-index="3">⚀</div>
+          <div class="die" id="die-4" data-index="4">⚀</div>
+        </div>
+        <div id="dice-hint">주사위를 클릭해서 고정/해제하세요</div>
+        <div id="roll-controls">
+          <button id="roll-btn" class="btn btn-primary">🎲 굴리기 (3번 남음)</button>
+          <div id="roll-count-display" class="roll-count">
+            <div class="roll-pip active"></div>
+            <div class="roll-pip active"></div>
+            <div class="roll-pip active"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Score Selection -->
+      <div id="score-selection" class="hidden">
+        <h3>점수 카테고리 선택</h3>
+        <div id="available-categories"></div>
+      </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameover-screen" class="screen">
+      <div class="gameover-content">
+        <div class="uncle-avatar">👴</div>
+        <div id="gameover-result"></div>
+        <div class="speech-bubble" id="gameover-speech"></div>
+        <div id="final-scores">
+          <div class="final-score-row">
+            <span>🧑 나:</span>
+            <span id="final-player-score">0점</span>
+          </div>
+          <div class="final-score-row">
+            <span>👴 영식이 아저씨:</span>
+            <span id="final-npc-score">0점</span>
+          </div>
+        </div>
+        <button id="restart-btn" class="btn btn-primary btn-large">다시 도전! 🎲</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
